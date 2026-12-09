@@ -37,35 +37,61 @@ window.addEventListener('load', async () => {
   }
   
 
+  
+  async function i18Loader() {
+    const langs = ['en', 'ja'];
+    // 'de', 'zh-CN', 'zh-Hant', 'fr', 'it', 'es', 'pt'
+    const langJsons = await Promise.all(
+      langs.map((lang) => fetch(`i18n/${lang}.json`).then((res) => res.json()))
+    );
+    
+    const resources = langs.reduce((acc, lang, idx) => {
+      acc[lang] = {
+        translation: langJsons[idx],
+      };
+      return acc;
+    }, {});
+    
+    await i18next.use(i18nextBrowserLanguageDetector).init({
+      fallbackLng: 'en',
+      debug: false,
+      resources,
+      detection: detectionOptions,
+    });
+    
+    updateContent();
 
+    updateImages();
+
+    
+    i18next.on('languageChanged', () => {
+      // setDate();
+      updateChartData();
+      updateContent();
+      updateIframes();
+      updateImages();
+      updateVideo();
+    });
+    
+    const langSelector = document.getElementById('langSelector');
+    if (langSelector) {
+      langSelector.removeAttribute('disabled');
+      langSelector.addEventListener('change', (e) => {
+        i18next.changeLanguage(e.target.value);
+      });
+      langSelector.value = i18next.language.includes('en')
+      ? 'en'
+      : i18next.language;
+    }
+  }
+  
   await i18Loader();
   
   const getCurrentLang = () =>
     (i18next.language.includes('en') ? 'en' : i18next.language) || 'en';
   
-
-
  
   
-
-  
-
-  // const setDate = () => {
-    //    const currentLang = getCurrentLang();
-    //    const t = translations[currentLang];
-    //    const date = new Date();
-    //    const day = date.getDate();
-    //    const year = date.getFullYear();
-    //    const localeDates = {
-      //       en: `${t['Last updated']} ${t.months[date.getMonth()]} ${day}, ${year}`,
-      //       ja: `${t['Last updated']} ${year}年 ${t.months[date.getMonth()]}月 ${day}日`,
-      //    };
-    
-    //    document.getElementById('today').innerHTML = localeDates[currentLang];
-    // };
-  
-
-
 
 
   // setDate();
