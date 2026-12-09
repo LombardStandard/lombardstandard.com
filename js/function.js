@@ -414,6 +414,8 @@ window.addEventListener('load', async () => {
     }
   }
   
+await i18Loader();
+  
 
 
 
