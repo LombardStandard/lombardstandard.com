@@ -355,7 +355,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const clone = item.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
 
-      const images = [...clone.querySelectorAll("img")];
+      const images = [...clone.querySelectorAll("img/")];
 
       Promise.all(
         images.map((img) =>
