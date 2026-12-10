@@ -387,6 +387,14 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
     </script>
     <script>
+
+  function updateImages(lang) {
+  const imageHead = document.getElementById("header-image");
+  if (!imageHead) return;
+
+  imageHead.src = `img/VectorDB-${lang}-min.png`;
+}
+      
   function changeLanguage(lang)  {
   const translations =  {
     en:  {
@@ -493,6 +501,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         el.innerHTML = translations[lang][key];
       }
       }
+      updateImages(lang);
       localStorage.setItem("selectedLang", lang);
       }
       
@@ -501,7 +510,5 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       
       document.querySelectorAll(".lang_icon").forEach(lang => lang.addEventListener("click", () => changeLanguage(lang.dataset.lang)));
     </script>
-    
-    
   </body>
 </html>
