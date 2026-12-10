@@ -113,6 +113,7 @@
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
     <link rel="shortcut icon" href="/img/favicon2.ico">
     <link rel="manifest" href="/img/site.webmanifest">
+    <link rel="stylesheet" href="css/new-global.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -355,7 +356,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const clone = item.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
 
-      const images = [...clone.querySelectorAll("img/")];
+      const images = [...clone.querySelectorAll("img")];
 
       Promise.all(
         images.map((img) =>
