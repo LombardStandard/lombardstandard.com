@@ -365,7 +365,7 @@
               <div class="flex flex-col w-full">
                 <div class="flex flex-col">
                   <p class="w-full flex flex-col font-light gap-0 i18nelement bg-gray-100 rounded-2xl p-8" data-i18n="product-19">
-                    Our database covers CRE companies worlwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.
+                    Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.
                   </p>
                 </div>
               </div>
@@ -420,10 +420,10 @@
           <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-2a">
             Founded 2018, Incorporated 2023
           </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-2">
+          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-11">
             Investor
           </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-2a">
+          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-11a">
             Antler Japan
           </p>
         </div>
@@ -493,5 +493,97 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
     </script>
+    <script>
+          function changeLanguage(lang)  {
+  const translations =  {
+    en:  {
+      header-1: "<span class='text-blue-700'>AI-Powered Analytics</span> for Commercial Real Estate Enterprises",
+      header-3: "We analyze corporate data using proprietary computational linguistics to identify investors, assess opportunities, and rank potential transactions.",
+      feature-4: "BETA CUSTOMERS",
+      feature-0: "CRE Automation",
+      predictiveAI: "Predictive AI",
+      feature-1: "Company Ranking",
+      feature-1a: "We analyze millions of datapoints to match sell-side prompts with buy-side companies across all asset classes globally.",
+      database: "Database",
+      feature-2: "Global Headlines",
+      feature-2a: "Daily news headlines from global outlets, organized by regions, and including tools for searching and filtering.",
+      streaming: "Streaming",
+      feature-3: "Encrypted Messages",
+      feature-3a: "Instant messaging service for warmed-up connection with companies who are actively on the market.",
+      generativeAI: "Generative AI",
+      feature-19: "Content Generation",
+      feature-19a: "Tools to generates ultra-personalized email content, different location maps and tailored property description.",
+      feature-20: "Member Profiles",
+      feature-20a: "Name, title, LinkedIn profile and email address of thousands of CRE professionals globally, carefully selected.",
+      feature-21: "Market Trends Chatbot",
+      feature-21a: "Interactive chat with our bot about hundreds of market reports from various sources, including historical data.",
+      product-9: "Dataset",
+      companies: "Companies",
+      contacts: "Webpages",
+      globalCREOutlets: "Directories",
+      product-19: "Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.",
+      disclosure-section-13: "About",
+      disclosure-section-1: "Legal Name",
+      disclosure-section-1a: "Lombard Standard K.K.",
+      disclosure-section-3: "Capital",
+      disclosure-section-3a: "JPY 20,500,080",
+      disclosure-section-5: "Registered Address",
+      disclosure-section-5a: "Tokyu Building 2F-C, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo Japan 150-0043",
+      disclosure-section-7: "Trading Banks",
+      disclosure-section-7a: "Mizhuo Bank, Sumishin SBI Net Bank",
+      disclosure-section-8: "Business",
+      disclosure-section-8a: "Information Technology, Real Estate ",
+      disclosure-section-10: "Officials",
+      disclosure-section-10a: "Alberto MG Saruggia (Representative Director), Nobuyuki Yamada (COO), Vaibhav Singh (CTO)",
+      disclosure-section-2: "Key Dates",
+      disclosure-section-2a: "Founded 2018, Incorporated 2023",
+      Disclosure-section-11: "Investor",
+      disclosure-section-11a: "Antler Japan"
+      global-copyright: "© Lombard Standard K.K.,",
+      menu-6: "Backed by",
+    }
+    ,
+  }
+  ,
+}
+;
+              ja: { text_1: "Urbantech Venturesは東京を拠点とするベンチャープラットフォームであり、建築・都市環境分野の技術に注力している。日本の産業基盤の強みを活用し、4つの主要な都市課題に対応する：高齢化と労働力不足、デジタル化の遅れ、気候および規制圧力、資産の陳腐化リスク。当社のモデルは、企業、新興企業、機関を結びつけ、デジタルと物理の解決策を統合する。",
+                    text_2: "企業調達と試験導入の検証。",
+                    text_3: "事業化と導入に関する助言。",
+                    text_4: "厳選した研修会と機関向け講習会。", 
+                    text_5: "私たちの手法は、実際の利用者のニーズを起点とした下からの積み上げ型であり、次世代都市に特化して設計されています。事業は、産業関係者との直接的な協働を通じて特定・検証・実装され、収益関係は、測定可能な成果に基づいて分配される形で構築されます。",
+                    text_6: "サービス",
+                    text_7: "アルベルト • サルージャ",
+                    text_8: "ポチエ　真悟",
+                    text_9: "長谷川　友亮",
+                    text_10: "連絡先",
+                    text_12: "チーム",
+                    text_13: "アリ・ドルーカー",
+                  },
+               };
+      
+      
+      
+      
+          for (let key in translations[lang]) {
+      let el = document.getElementById(key);
+      if (el) {
+        el.innerHTML = translations[lang][key];
+      }
+      }
+      localStorage.setItem("selectedLang", lang);
+      }
+      
+      const browserLang = navigator.language.startsWith("en") ? "en" : navigator.language.startsWith("ja") ? "ja" : "en";
+      changeLanguage(localStorage.getItem("selectedLang") || browserLang);
+      
+      document.querySelectorAll(".langSelector").forEach(lang => lang.addEventListener("click", () => changeLanguage(lang.dataset.lang)));
+      
+      
+      
+      
+    </script>
+    
+    
   </body>
 </html>
