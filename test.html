@@ -42,10 +42,6 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYEZFH8RRT">
     </script>
-    <script src="https://unpkg.com/i18next/dist/umd/i18next.min.js">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/i18next-browser-languagedetector/6.0.0/i18nextBrowserLanguageDetector.min.js" integrity="sha512-0AsGX9U76VGa9M7xH/k0KRptOYGEebaFFJ01EAgDwXvVEr0hlQceEH/9WfyfpePtDGJ6cmwuqZ+Qb18hB8z+lQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -135,14 +131,10 @@
           </a>
         </div>
         <div class="flex flex-row items-center">
-          <select id="langSelector" name="lang" class="appearance-none cursor-pointer inline-flex w-fit px-4 py-2 focus:ring-blue-700 focus:border-blue-700 bg-white text-sm rounded-md border border-gray-300 font-light">
-            <option value="en">
-              English
-            </option>
-            <option value="ja">
-              日本語
-            </option>
-          </select>
+          <div class="flex flex-row gap-4 text-sm font-light">
+          <p class="lang_icon cursor-pointer" data-lang="en">EN</p>
+        <p class="lang_icon cursor-pointer" data-lang="ja">日本</p>
+      </div>
         </div>
       </header>
     </div>
@@ -151,16 +143,9 @@
         <div class="flex flex-col w-full py-10 lg:py-20 lg:justify-between lg:gap-x-8 lg:flex-row lg:items-center">
           <div class="flex flex-col gap-y-8 w-full lg:w-1/2">
             <div class="flex flex-col">
-              <p class="text-5xl font-extrabold i18nelement" data-i18n="header-1">
-                <span class="text-blue-700">
-                  AI-Powered Analytics
-                </span>
-                for Commercial Real Estate Enterprises
-              </p>
+              <p class="text-5xl font-extrabold " id="header_1"></p>
             </div>
-            <h1 class="flex lg:w-9/12 font-light text-lg i18nelement" data-i18n="header-3">
-              We analyze corporate data using proprietary computational linguistics to identify investors, assess opportunities, and rank potential transactions.
-            </h1>
+            <h1 class="flex lg:w-9/12 font-light text-lg " id="header_2"></h1>
           </div>
           <div class="w-full mt-16 lg:mt-0 flex lg:w-9/12 hidden sm:block">
             <img id="header-image" class="max-w-full h-auto rounded-xl" alt="Vector DB" src="img/VectorDB-en.png" decoding="async">
@@ -168,9 +153,7 @@
         </div>
         <div class="w-full my-6 py-6 lg:my-10 gap-8 md:py-8 overflow-hidden border-t border-b border-gray-300">
           <div class="flex flex-col gap-8 md:items-center md:gap-2 w-full justify-between md:flex-row">
-            <p class="text-left font-bold text-blue-700 i18nelement" data-i18n="feature-4">
-              BETA CUSTOMERS
-            </p>
+            <p class="text-left font-bold text-blue-700" id="carousel"></p>
             <div class="scroller">
               <div class="scroller__inner grayscale opacity-75">
                 <img class="w-40 h-auto xs:w-auto xs:h-10" decoding="async" alt="Mitsui Fudosan Realty" src="img/MF+Realty.png">
@@ -189,28 +172,20 @@
           </div>
         </div>
         <div class="flex flex-col gap-8 py-10 lg:py-20 w-full">
-          <p class="text-3xl font-extrabold mb-4 i18nelement" data-i18n="feature-0">
-            CRE Automation
-          </p>
+          <p class="text-3xl font-extrabold mb-4" id="header_3"></p>
           <div class="flex flex-col gap-8 lg:flex-row justify-between">
             <div class="flex flex-col w-full gap-4 lg:w-[32%] bg-gray-100 rounded-2xl p-8">
               <div class="flex justify-between mb-2 items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#6B7280" class="w-6 h-6 text-blue-700 flex-shrink-0">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                 </svg>
-                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs i18nelement" data-i18n="predictiveAI">
-                  Predictive AI
-                </span>
+                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs" id="tag_1"></span>
               </div>
               <div class="flex w-full items-start justify-between gap-2">
-                <p class="text-lg gap-2 font-bold i18nelement" data-i18n="feature-1">
-                  Company Ranking
-                </p>
+                <p class="text-lg gap-2 font-bold " id="boxTitle_1"></p>
               </div>
               <div>
-                <p class="font-light i18nelement" data-i18n="feature-1a">
-                  We analyze millions of datapoints to match sell-side prompts with buy-side companies across all asset classes globally.
-                </p>
+                <p class="font-light " id="boxDesc_1"></p>
               </div>
             </div>
             <div class="flex flex-col w-full gap-4 lg:w-[32%] bg-gray-100 rounded-2xl p-8">
@@ -218,19 +193,13 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#6B7280" class="w-6 h-6 text-blue-700 flex-shrink-0">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" />
                 </svg>
-                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs i18nelement" data-i18n="database">
-                  Database
-                </span>
+                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs " id="tag_2"></span>
               </div>
               <div class="flex items-start justify-between gap-2">
-                <p class="text-lg gap-2 font-bold i18nelement" data-i18n="feature-2">
-                  Global Headlines
-                </p>
+                <p class="text-lg gap-2 font-bold " id="boxTitle_2"></p>
               </div>
               <div>
-                <p class="font-light i18nelement" data-i18n="feature-2a">
-                  Daily news headlines from global outlets, organized by regions, and including tools for searching and filtering.
-                </p>
+                <p class="font-light " id="boxDesc_2"></p>
               </div>
             </div>
             <div class="flex flex-col w-full gap-4 lg:w-[32%] bg-gray-100 rounded-2xl p-8">
@@ -239,20 +208,14 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
                 </svg>
                 <div class="flex gap-4">
-                  <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs i18nelement" data-i18n="streaming">
-                    Streaming
-                  </span>
+                  <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs " id="tag_3"></span>
                 </div>
               </div>
               <div class="flex items-start justify-between gap-2">
-                <p class="text-lg gap-2 font-bold i18nelement" data-i18n="feature-3">
-                  Encrypted Messages
-                </p>
+                <p class="text-lg gap-2 font-bold " id="boxTitle_3"></p>
               </div>
               <div>
-                <p class="font-light i18nelement" data-i18n="feature-3a">
-                  Instant messaging service for warmed-up connection with companies who are actively on the market.
-                </p>
+                <p class="font-light " id="boxDesc_3"></p>
               </div>
             </div>
           </div>
@@ -262,19 +225,13 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#6B7280" class="w-6 h-6 text-blue-700 flex-shrink-0">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                 </svg>
-                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs i18nelement" data-i18n="generativeAI">
-                  Generative AI
-                </span>
+                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs " id="tag_4"></span>
               </div>
               <div class="flex w-full items-start justify-between gap-2">
-                <p class="text-lg gap-2 font-bold i18nelement" data-i18n="feature-19">
-                  Content Generation
-                </p>
+                <p class="text-lg gap-2 font-bold " id="boxTitle_4"></p>
               </div>
               <div>
-                <p class="font-light i18nelement" data-i18n="feature-19a">
-                  Tools to generates ultra-personalized email content, different location maps and tailored property description.
-                </p>
+                <p class="font-light " id="boxDesc_4"></p>
               </div>
             </div>
             <div class="flex flex-col w-full gap-4 lg:w-[32%] bg-gray-100 rounded-2xl p-8">
@@ -282,19 +239,13 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#6B7280" class="w-6 h-6 text-blue-700 flex-shrink-0">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z" />
                 </svg>
-                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs i18nelement" data-i18n="database">
-                  Database
-                </span>
+                <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs " id="tag_5"></span>
               </div>
               <div class="flex items-start justify-between gap-2">
-                <p class="text-lg gap-2 font-bold i18nelement" data-i18n="feature-20">
-                  Member Profiles
-                </p>
+                <p class="text-lg gap-2 font-bold " id="boxTitle_5"></p>
               </div>
               <div>
-                <p class="font-light i18nelement" data-i18n="feature-20a">
-                  Name, title, LinkedIn profile and email address of thousands of CRE professionals globally, carefully selected.
-                </p>
+                <p class="font-light " id="boxDesc_5"></p>
               </div>
             </div>
             <div class="flex flex-col w-full gap-4 lg:w-[32%] bg-gray-100 rounded-2xl p-8">
@@ -303,52 +254,38 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
                 </svg>
                 <div class="flex gap-4">
-                  <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs i18nelement" data-i18n="generativeAI">
-                    Generative AI
-                  </span>
+                  <span class="flex-shrink-0 text-blue-700 bg-blue-700/10 py-1 px-2 rounded-md text-xs " id="tag_6"></span>
                 </div>
               </div>
               <div class="flex items-center justify-between gap-2">
-                <p class="text-lg gap-2 font-bold i18nelement" data-i18n="feature-21">
-                  Market Trends Chatbot
-                </p>
+                <p class="text-lg gap-2 font-bold " id="boxTitle_6"></p>
               </div>
               <div>
-                <p class="font-light i18nelement" data-i18n="feature-21a">
-                  Interactive chat with our bot about hundreds of market reports from various sources, including historical data.
-                </p>
+                <p class="font-light" id="boxDesc_6"></p>
               </div>
             </div>
           </div>
         </div>
         <div class="flex flex-col py-7 lg:py-14 gap-20">
-          <p class="text-3xl font-extrabold mb-4 mt-0 i18nelement justify-end" data-i18n="product-9">
-            Dataset
-          </p>
+          <p class="text-3xl font-extrabold mb-4 mt-0  justify-end" id="header_4"></p>
           <div class="flex flex-col sm:flex-row w-full items-center gap-4 sm:gap-0">
             <div class="flex flex-col gap-4 items-center w-full pb-4 sm:w-1/3 border-b border-r-0 sm:pb-0 sm:border-b-0 sm:border-r border-gray-300">
               <p class="text-6xl font-extrabold text-blue-700">
                 5,500+
               </p>
-              <p class="text-xl font-light i18nelement" data-i18n="companies">
-                Companies
-              </p>
+              <p class="text-xl font-light " id="stats_1"></p>
             </div>
             <div class="flex flex-col gap-4 items-center w-full sm:w-1/3">
               <p class="text-6xl font-extrabold text-blue-700">
                 2M+
               </p>
-              <p class="text-xl font-light i18nelement" data-i18n="contacts">
-                Webpages
-              </p>
+              <p class="text-xl font-light " id="stats_2"></p>
             </div>
             <div class="flex flex-col gap-4 items-center w-full pt-4 sm:w-1/3 border-t border-l-0 sm:pt-0 sm:border-t-0 sm:border-l border-gray-300">
               <p class="text-6xl font-extrabold text-blue-700">
                 40+
               </p>
-              <p class="text-xl font-light i18nelement" data-i18n="globalCREOutlets">
-                Directories
-              </p>
+              <p class="text-xl font-light " id="stats_3"></p>
             </div>
           </div>
         </div>
@@ -364,9 +301,7 @@
             <div class="flex flex-col gap-y-12">
               <div class="flex flex-col w-full">
                 <div class="flex flex-col">
-                  <p class="w-full flex flex-col font-light gap-0 i18nelement bg-gray-100 rounded-2xl p-8" data-i18n="product-19">
-                    Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.
-                  </p>
+                  <p class="w-full flex flex-col font-light gap-0  bg-gray-100 rounded-2xl p-8" id="hero"></p>
                 </div>
               </div>
             </div>
@@ -374,74 +309,36 @@
         </div>
       </main>
       <div class="flex flex-col w-full mb-20">
-        <p class="text-3xl font-extrabold mb-8 mt-24 i18nelement justify-end" data-i18n="disclosure-section-13">
-          About
-        </p>
+        <p class="text-3xl font-extrabold mb-8 mt-24  justify-end" id="header_5"></p>
         <div class="grid-cols-12 md:grid font-light">
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-1">
-            Legal Name
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-1a">
-            Lombard Standard K.K.
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-3">
-            Capital
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-3a">
-            JPY 20,500,080
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-5">
-            Registered Address
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-5a">
-            Tokyu Building 2F-C, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo Japan 150-0043
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-7">
-            Trading Banks
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-7a">
-            Mizhuo Bank, Sumishin SBI Net Bank
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-8">
-            Business
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-8a">
-            Information Technology, Real Estate
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-10">
-            Officials
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-10a">
-            Alberto MG Saruggia (Representative Director), Nobuyuki Yamada (COO), Vaibhav Singh (CTO)
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-2">
-            Key Dates
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-2a">
-            Founded 2018, Incorporated 2023
-          </p>
-          <p class="col-span-5 py-6 border-b border-gray-300 i18nelement font-bold" data-i18n="disclosure-section-11">
-            Investor
-          </p>
-          <p class="col-span-7 py-6 border-b border-gray-300 i18nelement" data-i18n="disclosure-section-11a">
-            Antler Japan
-          </p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_1"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_1"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_2"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_2"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_3"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_3"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_4"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_4"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_5"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_5"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_6"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_6"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_7"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_7"></p>
+          <p class="col-span-5 py-6 border-b border-gray-300 font-bold" id="aboutTitle_8"></p>
+          <p class="col-span-7 py-6 border-b border-gray-300" id="aboutDesc_8"></p>
         </div>
       </div>
       <footer class="py-2 lg:pb-2 gap-6" id="footer">
         <div class="flex flex-col justify-between gap-10 mt-8 mb-2 w-full bg-gray-100 rounded-2xl p-8 lg:flex-row">
           <div class="flex flex-col gap-2 w-full">
             <div class="flex flex-row font-light mt-0">
-              <p class="i18nelement inline" data-i18n="global-copyright">
-                © Lombard Standard K.K.,
-              </p>
+              <p class=" inline" id="footer_1"></p>
               <span class="inline ml-1" id="currentYear">
               </span>
             </div>
             <div class="flex flex-row items-center gap-x-4 mt-2">
-              <p class="font-light i18nelement" data-i18n="menu-6">
-                Backed by
-              </p>
+              <p class="font-light " id="footer_2"></p>
               <a href="https://www.antler.co" target="_blank">
                 <img alt="Antler" title="Antler" class="grayscale inline h-6 w-auto rounded-md" src="img/Antler.jpeg">
               </a>
@@ -492,62 +389,108 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
     </script>
     <script>
-          function changeLanguage(lang)  {
+  function changeLanguage(lang)  {
   const translations =  {
     en:  {
-      header-1: "<span class='text-blue-700'>AI-Powered Analytics</span> for Commercial Real Estate Enterprises",
-      header-3: "We analyze corporate data using proprietary computational linguistics to identify investors, assess opportunities, and rank potential transactions.",
-      feature-4: "BETA CUSTOMERS",
-      feature-0: "CRE Automation",
-      predictiveAI: "Predictive AI",
-      feature-1: "Company Ranking",
-      feature-1a: "We analyze millions of datapoints to match sell-side prompts with buy-side companies across all asset classes globally.",
-      database: "Database",
-      feature-2: "Global Headlines",
-      feature-2a: "Daily news headlines from global outlets, organized by regions, and including tools for searching and filtering.",
-      streaming: "Streaming",
-      feature-3: "Encrypted Messages",
-      feature-3a: "Instant messaging service for warmed-up connection with companies who are actively on the market.",
-      generativeAI: "Generative AI",
-      feature-19: "Content Generation",
-      feature-19a: "Tools to generates ultra-personalized email content, different location maps and tailored property description.",
-      feature-20: "Member Profiles",
-      feature-20a: "Name, title, LinkedIn profile and email address of thousands of CRE professionals globally, carefully selected.",
-      feature-21: "Market Trends Chatbot",
-      feature-21a: "Interactive chat with our bot about hundreds of market reports from various sources, including historical data.",
-      product-9: "Dataset",
-      companies: "Companies",
-      contacts: "Webpages",
-      globalCREOutlets: "Directories",
-      product-19: "Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.",
-      disclosure-section-13: "About",
-      disclosure-section-1: "Legal Name",
-      disclosure-section-1a: "Lombard Standard K.K.",
-      disclosure-section-3: "Capital",
-      disclosure-section-3a: "JPY 20,500,080",
-      disclosure-section-5: "Registered Address",
-      disclosure-section-5a: "Tokyu Building 2F-C, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo Japan 150-0043",
-      disclosure-section-7: "Trading Banks",
-      disclosure-section-7a: "Mizhuo Bank, Sumishin SBI Net Bank",
-      disclosure-section-8: "Business",
-      disclosure-section-8a: "Information Technology, Real Estate ",
-      disclosure-section-10: "Officials",
-      disclosure-section-10a: "Alberto MG Saruggia (Representative Director), Nobuyuki Yamada (COO), Vaibhav Singh (CTO)",
-      disclosure-section-2: "Key Dates",
-      disclosure-section-2a: "Founded 2018, Incorporated 2023",
-      Disclosure-section-11: "Investor",
-      disclosure-section-11a: "Antler Japan"
-      global-copyright: "© Lombard Standard K.K.,",
-      menu-6: "Backed by",
-    }
-    ,
-  }
-  ,
-}
-;
-              ja: { 
-                  },
-               };
+      header_1: "<span class='text-blue-700'>AI-Powered Analytics</span> for Commercial Real Estate Enterprises",
+      header_2: "We analyze corporate data using proprietary computational linguistics to identify investors, assess opportunities, and rank potential transactions.",
+      header_3: "CRE Automation",
+      header_4: "Dataset",
+      header_5: "About",
+      carousel: "BETA CUSTOMERS",
+      tag_1: "Predictive AI",
+      tag_2: "Database",
+      tag_3: "Streaming",
+      tag_4: "Generative AI",
+      tag_5: "Database",
+      tag_6: "Generative AI",
+      boxTitle_1: "Company Ranking",
+      boxDesc_1: "We analyze millions of datapoints to match sell-side prompts with buy-side companies across all asset classes globally.",
+      boxTitle_2: "Global Headlines",
+      boxDesc_2: "Daily news headlines from global outlets, organized by regions, and including tools for searching and filtering.",
+      boxTitle_3: "Encrypted Messages",
+      boxDesc_3: "Instant messaging service for warmed-up connection with companies who are actively on the market.",
+      boxTitle_4: "Content Generation",
+      boxDesc_4: "Tools to generates ultra-personalized email content, different location maps and tailored property description.",
+      boxTitle_5: "Member Profiles",
+      boxDesc_5: "Name, title, LinkedIn profile and email address of thousands of CRE professionals globally, carefully selected.",
+      boxTitle_6: "Market Trends Chatbot",
+      boxDesc_6: "Interactive chat with our bot about hundreds of market reports from various sources, including historical data.",
+      stats_1: "Companies",
+      stats_2: "Webpages",
+      stats_3: "Directories",
+      hero: "Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.",
+      aboutTitle_1: "Legal Name",
+      aboutDesc_1: "Lombard Standard K.K.",
+      aboutTitle_2: "Capital",
+      aboutDesc_2: "JPY 20,500,080",
+      aboutTitle_3: "Registered Address",
+      aboutDesc_3: "Tokyu Building 2F-C, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo Japan 150-0043",
+      aboutTitle_4: "Trading Banks",
+      aboutDesc_4: "Mizhuo Bank, Sumishin SBI Net Bank",
+      aboutTitle_5: "Business",
+      aboutDesc_5: "Information Technology, Commercial Real Estate ",
+      aboutTitle_6: "Officials",
+      aboutDesc_6: "Alberto MG Saruggia (Representative Director), Nobuyuki Yamada (COO), Vaibhav Singh (CTO)",
+      aboutTitle_7: "Key Dates",
+      aboutDesc_7: "Founded 2018, Incorporated 2023",
+      aboutTitle_8: "Investor",
+      aboutDesc_8: "Antler K.K. (Japan)",
+      footer_1: "© Lombard Standard K.K.,",
+      footer_2: "Backed by"
+    },
+    ja: { 
+      header_1: "商業用不動産企業向け<span class='text-blue-700'>AIを活用したデータ分析</span>",
+      header_2: "企業情報を独自の計算言語学技術で分析し、投資家を特定し、投資機会を評価するとともに、有望な不動産取引案件を順位付けします。",
+      header_3: "CREオートメーション",
+      header_4: "データセット",
+      header_5: "会社概要",
+      carousel: "ベータプログラム顧客",
+      tag_1: "予測型AI",
+      tag_2: "データベース",
+      tag_3: "Streaming",
+      tag_4: "生成AI",
+      tag_5: "データベース",
+      tag_6: "生成AI",
+      boxTitle_1: "プロンプトベースのランキング",
+      boxDesc_1: "当社は何百万ものデータポイントを分析し、世界中のあらゆる資産クラスにわたってセルサイドのリクエストとバイサイドの企業を照合します。",
+      boxTitle_2: "商業不動産の記事見出し",
+      boxDesc_2: "毎日世界中の報道機関からの記事見出しを地域ごと即時に表示し、検索やフィルタリング用のツールを提供します。",
+      boxTitle_3: "暗号化されたチャット",
+      boxDesc_3: "市場で活発に売買している企業との親密な繋がりを可能にするインスタント・メッセージング・サービス。",
+      boxTitle_4: "コンテンツの生成",
+      boxDesc_4: "高度にパーソナライズされた電子メール・コンテンツ、種々の地図、カスタマイズされた物件概要を生成するツール。",
+      boxTitle_5: "連絡先プロフィール",
+      boxDesc_5: "世界中の何千人もの CRE プロフェッショナルの名前、役職、LinkedIn プロフィール、電子メール アドレスを厳選しました。",
+      boxTitle_6: "トレンドチャットボット",
+      boxDesc_6: "過去のデータや種々のソースからの何百もの市場レポートについて、ボットと対話型チャット出来ます。",
+      stats_1: "収録企業",
+      stats_2: "ウェブページ",
+      stats_3: "ディレクトリ",
+      hero: "当社のデータベースには、資産およびファンド管理会社、不動産管理会社、運営会社および開発会社、金融および専門サービス会社、建設会社など、世界中の CRE 企業が含まれています。",
+      aboutTitle_1: "会社名",
+      aboutDesc_1: "Lombard Standard株式会社",
+      aboutTitle_2: "資本金",
+      aboutDesc_2: "2,050万80円",
+      aboutTitle_3: "登録住所",
+      aboutDesc_3: "〒150-0043 東京都渋谷区道玄坂1丁目10番8号 渋谷道玄坂東急ビル2F−C",
+      aboutTitle_4: "主要取引銀行",
+      aboutDesc_4: "みずほ銀行、住信SBIネット銀行",
+      aboutTitle_5: "業種",
+      aboutDesc_5: "情報技術、 商業用不動産",
+      aboutTitle_6: "役人",
+      aboutDesc_6: "Alberto MG Saruggia (代表取締役)、山田　伸幸 (COO)、Vaibhav Singh (CTO)",
+      aboutTitle_7: "重要な日程",
+      aboutDesc_7: "2018年設立、2023年法人化",
+      aboutTitle_8: "投資家",
+      aboutDesc_8: "Antler株式会社",
+      footer_1: "© Lombard Standard株式会社、",
+      footer_2: "サポート企業"
+    },
+  };
+    
+
+              
       
       
       
@@ -564,8 +507,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const browserLang = navigator.language.startsWith("en") ? "en" : navigator.language.startsWith("ja") ? "ja" : "en";
       changeLanguage(localStorage.getItem("selectedLang") || browserLang);
       
-      document.querySelectorAll(".langSelector").forEach(lang => lang.addEventListener("click", () => changeLanguage(lang.dataset.lang)));
-      
+      document.querySelectorAll(".lang_icon").forEach(lang => lang.addEventListener("click", () => changeLanguage(lang.dataset.lang)));
       
       
       
