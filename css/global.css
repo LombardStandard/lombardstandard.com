@@ -102,7 +102,7 @@ html {
 
 @keyframes scroll {
   to {
-    transform: translate(calc(-50%, 0, 0));
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -143,9 +143,9 @@ html {
     mask: linear-gradient(0deg, transparent, white 10%, white 90%, transparent);
   }
 
-  @keyframes scroll {
+  @keyframes scroll-y {
     to {
-      transform: translate(0, -50%, 0));
+      transform: translate3d(0, -50%, 0);
     }
   }
 }
