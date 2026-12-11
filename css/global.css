@@ -62,6 +62,7 @@ html {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  gap: 5rem;
 }
 
 .scroller[data-animated="true"] {
@@ -79,7 +80,6 @@ html {
 .scroller[data-animated="true"] .scroller__inner {
   width: max-content;
   flex-wrap: nowrap;
-  will-change: transform;
   animation: scroll var(--_animation-duration, 40s)
     var(--_animation-direction, forwards) linear infinite;
 }
@@ -93,11 +93,11 @@ html {
 }
 
 .scroller[data-speed="fast"] {
-  --_animation-duration: 30s;
+  --_animation-duration: 20s;
 }
 
 .scroller[data-speed="slow"] {
-  --_animation-duration: 70s;
+  --_animation-duration: 60s;
 }
 
 @keyframes scroll {
