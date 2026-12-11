@@ -350,22 +350,7 @@
     <script>
       document.getElementById("currentYear").textContent = new Date().getFullYear();
     </script>
-    <script>
-window.addEventListener("load", () => {
-  document.querySelectorAll(".scroller").forEach((scroller) => {
-    if (scroller.dataset.animated === "true") return;
-    const inner = scroller.querySelector(".scroller__inner");
-    if (!inner) return;
-    scroller.dataset.animated = "true";
-    inner.style.willChange = "transform";
-    const items = Array.from(inner.children);
-    items.forEach((item) => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      inner.appendChild(clone);
-    });
-  });
-});
+    <script src="js/scroller.js">
     </script>
     <script>
 
