@@ -350,131 +350,144 @@
     <script>
       document.getElementById("currentYear").textContent = new Date().getFullYear();
     </script>
-    <script src="js/scroller.js">
+    <script>
+      window.addEventListener("load", () => {
+      document.querySelectorAll(".scroller").forEach((scroller) => {
+          if (scroller.dataset.animated === "true") return;
+          const inner = scroller.querySelector(".scroller__inner");
+          if (!inner) return;
+          scroller.dataset.animated = "true";
+          inner.style.willChange = "transform";
+          const items = Array.from(inner.children);
+          items.forEach((item) => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            inner.appendChild(clone);
+          });
+        });
+      });   
     </script>
     <script>
-
-  function updateImages(lang) {
-  const imageHead = document.getElementById("header-image");
-  if (!imageHead) return;
-
-  imageHead.src = `img/VectorDB-${lang}-min.png`;
-}
+      function updateImages(lang) {
+        const imageHead = document.getElementById("header-image");
+        if (!imageHead) return;
+        imageHead.src = `img/VectorDB-${lang}-min.png`;
+      }
       
-  function changeLanguage(lang)  {
-  const translations =  {
-    en:  {
-      header_1: "<span class='text-blue-700'>AI-Powered Analytics</span> for Commercial Real Estate Enterprises",
-      header_2: "We analyze corporate data using proprietary computational linguistics to identify investors, assess opportunities, and rank potential transactions.",
-      header_3: "CRE Automation",
-      header_4: "Dataset",
-      header_5: "About",
-      carousel: "BETA CUSTOMERS",
-      tag_1: "Predictive AI",
-      tag_2: "Database",
-      tag_3: "Streaming",
-      tag_4: "Generative AI",
-      tag_5: "Database",
-      tag_6: "Generative AI",
-      boxTitle_1: "Company Ranking",
-      boxDesc_1: "We analyze millions of datapoints to match sell-side prompts with buy-side companies across all asset classes globally.",
-      boxTitle_2: "Global Headlines",
-      boxDesc_2: "Daily news headlines from global outlets, organized by regions, and including tools for searching and filtering.",
-      boxTitle_3: "Encrypted Messages",
-      boxDesc_3: "Instant messaging service for warmed-up connection with companies who are actively on the market.",
-      boxTitle_4: "Content Generation",
-      boxDesc_4: "Tools to generates ultra-personalized email content, different location maps and tailored property description.",
-      boxTitle_5: "Member Profiles",
-      boxDesc_5: "Name, title, LinkedIn profile and email address of thousands of CRE professionals globally, carefully selected.",
-      boxTitle_6: "Market Trends Chatbot",
-      boxDesc_6: "Interactive chat with our bot about hundreds of market reports from various sources, including historical data.",
-      stats_1: "Companies",
-      stats_2: "Webpages",
-      stats_3: "Directories",
-      hero: "Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.",
-      aboutTitle_1: "Legal Name",
-      aboutDesc_1: "Lombard Standard K.K.",
-      aboutTitle_2: "Capital",
-      aboutDesc_2: "JPY 20,500,080",
-      aboutTitle_3: "Registered Address",
-      aboutDesc_3: "Tokyu Building 2F-C, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo Japan 150-0043",
-      aboutTitle_4: "Trading Banks",
-      aboutDesc_4: "Mizhuo Bank, Sumishin SBI Net Bank",
-      aboutTitle_5: "Business",
-      aboutDesc_5: "Information Technology, Commercial Real Estate ",
-      aboutTitle_6: "Officials",
-      aboutDesc_6: "<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/alberto-saruggia/'>Alberto MG Saruggia (Representative Director)</a>&comma;&nbsp;&nbsp;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/nobuyuki-yamada-55a13339/'>Nobuyuki Yamada (COO)</a>&comma;&nbsp;&nbsp;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/vaibhav-singh-324457140/'>Vaibhav Singh (CTO)</a>",
-      aboutTitle_7: "Key Dates",
-      aboutDesc_7: "Founded 2018, Incorporated 2023",
-      aboutTitle_8: "Investor",
-      aboutDesc_8: "Antler K.K. (Japan)",
-      footer_1: "© Lombard Standard K.K.,",
-      footer_2: "Backed by"
-    },
-    ja: { 
-      header_1: "商業用不動産企業向け<span class='text-blue-700'>AIを活用したデータ分析</span>",
-      header_2: "企業情報を独自の計算言語学技術で分析し、投資家を特定し、投資機会を評価するとともに、有望な不動産取引案件を順位付けします。",
-      header_3: "CREオートメーション",
-      header_4: "データセット",
-      header_5: "会社概要",
-      carousel: "ベータプログラム顧客",
-      tag_1: "予測型AI",
-      tag_2: "データベース",
-      tag_3: "Streaming",
-      tag_4: "生成AI",
-      tag_5: "データベース",
-      tag_6: "生成AI",
-      boxTitle_1: "プロンプトベースのランキング",
-      boxDesc_1: "当社は何百万ものデータポイントを分析し、世界中のあらゆる資産クラスにわたってセルサイドのリクエストとバイサイドの企業を照合します。",
-      boxTitle_2: "商業不動産の記事見出し",
-      boxDesc_2: "毎日世界中の報道機関からの記事見出しを地域ごと即時に表示し、検索やフィルタリング用のツールを提供します。",
-      boxTitle_3: "暗号化されたチャット",
-      boxDesc_3: "市場で活発に売買している企業との親密な繋がりを可能にするインスタント・メッセージング・サービス。",
-      boxTitle_4: "コンテンツの生成",
-      boxDesc_4: "高度にパーソナライズされた電子メール・コンテンツ、種々の地図、カスタマイズされた物件概要を生成するツール。",
-      boxTitle_5: "連絡先プロフィール",
-      boxDesc_5: "世界中の何千人もの CRE プロフェッショナルの名前、役職、LinkedIn プロフィール、電子メール アドレスを厳選しました。",
-      boxTitle_6: "トレンドチャットボット",
-      boxDesc_6: "過去のデータや種々のソースからの何百もの市場レポートについて、ボットと対話型チャット出来ます。",
-      stats_1: "収録企業",
-      stats_2: "ウェブページ",
-      stats_3: "ディレクトリ",
-      hero: "当社のデータベースには、資産およびファンド管理会社、不動産管理会社、運営会社および開発会社、金融および専門サービス会社、建設会社など、世界中の CRE 企業が含まれています。",
-      aboutTitle_1: "会社名",
-      aboutDesc_1: "Lombard Standard株式会社",
-      aboutTitle_2: "資本金",
-      aboutDesc_2: "2,050万80円",
-      aboutTitle_3: "登録住所",
-      aboutDesc_3: "〒150-0043 東京都渋谷区道玄坂1丁目10番8号 渋谷道玄坂東急ビル2F−C",
-      aboutTitle_4: "主要取引銀行",
-      aboutDesc_4: "みずほ銀行、住信SBIネット銀行",
-      aboutTitle_5: "業種",
-      aboutDesc_5: "情報技術、 商業用不動産",
-      aboutTitle_6: "役人",
-      aboutDesc_6: "<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/alberto-saruggia/'>Alberto MG Saruggia (代表取締役))</a>&#12289;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/nobuyuki-yamada-55a13339/'>山田　伸幸  (COO)</a>&#12289;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/vaibhav-singh-324457140/'>Vaibhav Singh (CTO)</a>",
-      aboutTitle_7: "重要な日程",
-      aboutDesc_7: "2018年設立、2023年法人化",
-      aboutTitle_8: "投資家",
-      aboutDesc_8: "Antler株式会社",
-      footer_1: "© Lombard Standard株式会社、",
-      footer_2: "サポート企業"
-    },
-  };
+      function changeLanguage(lang)  {
+        const translations =  {
+          en:  {
+            header_1: "<span class='text-blue-700'>AI-Powered Analytics</span> for Commercial Real Estate Enterprises",
+            header_2: "We analyze corporate data using proprietary computational linguistics to identify investors, assess opportunities, and rank potential transactions.",
+            header_3: "CRE Automation",
+            header_4: "Dataset",
+            header_5: "About",
+            carousel: "BETA CUSTOMERS",
+            tag_1: "Predictive AI",
+            tag_2: "Database",
+            tag_3: "Streaming",
+            tag_4: "Generative AI",
+            tag_5: "Database",
+            tag_6: "Generative AI",
+            boxTitle_1: "Company Ranking",
+            boxDesc_1: "We analyze millions of datapoints to match sell-side prompts with buy-side companies across all asset classes globally.",
+            boxTitle_2: "Global Headlines",
+            boxDesc_2: "Daily news headlines from global outlets, organized by regions, and including tools for searching and filtering.",
+            boxTitle_3: "Encrypted Messages",
+            boxDesc_3: "Instant messaging service for warmed-up connection with companies who are actively on the market.",
+            boxTitle_4: "Content Generation",
+            boxDesc_4: "Tools to generates ultra-personalized email content, different location maps and tailored property description.",
+            boxTitle_5: "Member Profiles",
+            boxDesc_5: "Name, title, LinkedIn profile and email address of thousands of CRE professionals globally, carefully selected.",
+            boxTitle_6: "Market Trends Chatbot",
+            boxDesc_6: "Interactive chat with our bot about hundreds of market reports from various sources, including historical data.",
+            stats_1: "Companies",
+            stats_2: "Webpages",
+            stats_3: "Directories",
+            hero: "Our database covers CRE companies worldwide, including asset and fund managers, property managers, operators and developers, financial and professional services, and construction firms.",
+            aboutTitle_1: "Legal Name",
+            aboutDesc_1: "Lombard Standard K.K.",
+            aboutTitle_2: "Capital",
+            aboutDesc_2: "JPY 20,500,080",
+            aboutTitle_3: "Registered Address",
+            aboutDesc_3: "Tokyu Building 2F-C, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo Japan 150-0043",
+            aboutTitle_4: "Trading Banks",
+            aboutDesc_4: "Mizhuo Bank, Sumishin SBI Net Bank",
+            aboutTitle_5: "Business",
+            aboutDesc_5: "Information Technology, Commercial Real Estate ",
+            aboutTitle_6: "Officials",
+            aboutDesc_6: "<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/alberto-saruggia/'>Alberto MG Saruggia (Representative Director)</a>&comma;&nbsp;&nbsp;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/nobuyuki-yamada-55a13339/'>Nobuyuki Yamada (COO)</a>&comma;&nbsp;&nbsp;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/vaibhav-singh-324457140/'>Vaibhav Singh (CTO)</a>",
+            aboutTitle_7: "Key Dates",
+            aboutDesc_7: "Founded 2018, Incorporated 2023",
+            aboutTitle_8: "Investor",
+            aboutDesc_8: "Antler K.K. (Japan)",
+            footer_1: "© Lombard Standard K.K.,",
+            footer_2: "Backed by"
+          },
+          ja: { 
+            header_1: "商業用不動産企業向け<span class='text-blue-700'>AIを活用したデータ分析</span>",
+            header_2: "企業情報を独自の計算言語学技術で分析し、投資家を特定し、投資機会を評価するとともに、有望な不動産取引案件を順位付けします。",
+            header_3: "CREオートメーション",
+            header_4: "データセット",
+            header_5: "会社概要",
+            carousel: "ベータプログラム顧客",
+            tag_1: "予測型AI",
+            tag_2: "データベース",
+            tag_3: "Streaming",
+            tag_4: "生成AI",
+            tag_5: "データベース",
+            tag_6: "生成AI",
+            boxTitle_1: "プロンプトベースのランキング",
+            boxDesc_1: "当社は何百万ものデータポイントを分析し、世界中のあらゆる資産クラスにわたってセルサイドのリクエストとバイサイドの企業を照合します。",
+            boxTitle_2: "商業不動産の記事見出し",
+            boxDesc_2: "毎日世界中の報道機関からの記事見出しを地域ごと即時に表示し、検索やフィルタリング用のツールを提供します。",
+            boxTitle_3: "暗号化されたチャット",
+            boxDesc_3: "市場で活発に売買している企業との親密な繋がりを可能にするインスタント・メッセージング・サービス。",
+            boxTitle_4: "コンテンツの生成",
+            boxDesc_4: "高度にパーソナライズされた電子メール・コンテンツ、種々の地図、カスタマイズされた物件概要を生成するツール。",
+            boxTitle_5: "連絡先プロフィール",
+            boxDesc_5: "世界中の何千人もの CRE プロフェッショナルの名前、役職、LinkedIn プロフィール、電子メール アドレスを厳選しました。",
+            boxTitle_6: "トレンドチャットボット",
+            boxDesc_6: "過去のデータや種々のソースからの何百もの市場レポートについて、ボットと対話型チャット出来ます。",
+            stats_1: "収録企業",
+            stats_2: "ウェブページ",
+            stats_3: "ディレクトリ",
+            hero: "当社のデータベースには、資産およびファンド管理会社、不動産管理会社、運営会社および開発会社、金融および専門サービス会社、建設会社など、世界中の CRE 企業が含まれています。",
+            aboutTitle_1: "会社名",
+            aboutDesc_1: "Lombard Standard株式会社",
+            aboutTitle_2: "資本金",
+            aboutDesc_2: "2,050万80円",
+            aboutTitle_3: "登録住所",
+            aboutDesc_3: "〒150-0043 東京都渋谷区道玄坂1丁目10番8号 渋谷道玄坂東急ビル2F−C",
+            aboutTitle_4: "主要取引銀行",
+            aboutDesc_4: "みずほ銀行、住信SBIネット銀行",
+            aboutTitle_5: "業種",
+            aboutDesc_5: "情報技術、 商業用不動産",
+            aboutTitle_6: "役人",
+            aboutDesc_6: "<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/alberto-saruggia/'>Alberto MG Saruggia (代表取締役))</a>&#12289;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/nobuyuki-yamada-55a13339/'>山田　伸幸  (COO)</a>&#12289;<a target='_blank' class='cursor-pointer underline decoration-dotted' href='https://www.linkedin.com/in/vaibhav-singh-324457140/'>Vaibhav Singh (CTO)</a>",
+            aboutTitle_7: "重要な日程",
+            aboutDesc_7: "2018年設立、2023年法人化",
+            aboutTitle_8: "投資家",
+            aboutDesc_8: "Antler株式会社",
+            footer_1: "© Lombard Standard株式会社、",
+            footer_2: "サポート企業"
+          },
+        };
     
-          for (let key in translations[lang]) {
-      let el = document.getElementById(key);
-      if (el) {
-        el.innerHTML = translations[lang][key];
-      }
-      }
-      updateImages(lang);
-      localStorage.setItem("selectedLang", lang);
-      }
-      
-      const browserLang = navigator.language.startsWith("en") ? "en" : navigator.language.startsWith("ja") ? "ja" : "en";
-      changeLanguage(localStorage.getItem("selectedLang") || browserLang);
-      
-      document.querySelectorAll(".lang_icon").forEach(lang => lang.addEventListener("click", () => changeLanguage(lang.dataset.lang)));
+        for (let key in translations[lang]) {
+          let el = document.getElementById(key);
+          if (el) {
+            el.innerHTML = translations[lang][key];
+          }
+          }
+          updateImages(lang);
+          localStorage.setItem("selectedLang", lang);
+          }
+          
+          const browserLang = navigator.language.startsWith("en") ? "en" : navigator.language.startsWith("ja") ? "ja" : "en";
+          changeLanguage(localStorage.getItem("selectedLang") || browserLang);
+          
+          document.querySelectorAll(".lang_icon").forEach(lang => lang.addEventListener("click", () => changeLanguage(lang.dataset.lang)));
     </script>
   </body>
 </html>
