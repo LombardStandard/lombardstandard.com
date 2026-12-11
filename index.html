@@ -151,25 +151,17 @@
         <div class="w-full my-6 py-6 lg:my-10 gap-8 md:py-8 overflow-hidden border-t border-b border-gray-300">
           <div class="flex flex-col gap-8 md:items-center md:gap-2 w-full justify-between md:flex-row">
             <p class="text-left font-bold text-blue-700" id="carousel"></p>
-            <div class="scroller">
-              <div class="scroller__inner grayscale opacity-75">
-                <img class="w-40 h-auto xs:w-auto xs:h-10" decoding="async" alt="Mitsui Fudosan Realty" src="img/MF+Realty.png">
-                <img class="w-40 h-auto xs:w-auto xs:h-12" decoding="async" alt="Tokyo Tatemono" src="img/TK+Tatemono.png">
-                <img class="w-20 h-auto xs:w-auto xs:h-6" decoding="async" alt="CBRE" src="img/CBRE.png">
-                <img class="w-20 h-auto xs:w-auto xs:h-8" decoding="async" alt="B-Lot" src="img/BLot.jpg">
-                <img class="w-40 h-auto xs:w-auto xs:h-16" decoding="async" alt="Largo Corporation" src="img/Largo.png">
-                <img class="w-20 h-auto xs:w-auto xs:h-6" decoding="async" alt="PAG" src="img/PAG.png">
-                <img class="w-32 h-auto xs:w-auto xs:h-16" decoding="async" alt="Sumitomo Corporation" src="img/Sumisho.png">
-                <!-- To make the images overflow -->
-                <img class="w-40 h-auto xs:w-auto xs:h-10" decoding="async" alt="Mitsui Fudosan Realty" src="img/MF+Realty.png">
-                <img class="w-40 h-auto xs:w-auto xs:h-12" decoding="async" alt="Tokyo Tatemono" src="img/TK+Tatemono.png">
-                <img class="w-20 h-auto xs:w-auto xs:h-6" decoding="async" alt="CBRE" src="img/CBRE.png">
-                <img class="w-20 h-auto xs:w-auto xs:h-8" decoding="async" alt="B-Lot" src="img/BLot.jpg">
-                <img class="w-40 h-auto xs:w-auto xs:h-16" decoding="async" alt="Largo Corporation" src="img/Largo.png">
-                <img class="w-20 h-auto xs:w-auto xs:h-6" decoding="async" alt="PAG" src="img/PAG.png">
-                <img class="w-32 h-auto xs:w-auto xs:h-16" decoding="async" alt="Sumisho Corporation" src="img/Sumisho.png">
-              </div>
-            </div>
+<div class="scroller">
+  <div class="scroller__inner flex flex-nowrap items-center gap-10 grayscale opacity-75">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="Mitsui Fudosan Realty" src="img/MF+Realty.png">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="Tokyo Tatemono" src="img/TK+Tatemono.png">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="CBRE" src="img/CBRE.png">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="B-Lot" src="img/BLot.jpg">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="Largo Corporation" src="img/Largo.png">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="PAG" src="img/PAG.png">
+    <img class="h-8 w-auto object-contain shrink-0" decoding="async" alt="Sumitomo Corporation" src="img/Sumisho.png">
+  </div>
+</div>
           </div>
         </div>
         <div class="flex flex-col gap-8 py-10 lg:py-20 w-full">
@@ -359,36 +351,17 @@
       document.getElementById("currentYear").textContent = new Date().getFullYear();
     </script>
     <script>
-      const scrollers = document.querySelectorAll(".scroller");
-
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  scrollers.forEach((scroller) => {
-    if (scroller.dataset.animated === "true") return;
-
-    const inner = scroller.querySelector(".scroller__inner");
-    if (!inner) return;
-
-    scroller.dataset.animated = "true";
-
-    Array.from(inner.children).forEach((item) => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-
-      const images = [...clone.querySelectorAll("img")];
-
-      Promise.all(
-        images.map((img) =>
-          img.complete
-            ? Promise.resolve()
-            : new Promise((resolve) => {
-                img.addEventListener("load", resolve, { once: true });
-                img.addEventListener("error", resolve, { once: true });
-              })
-        )
-      ).then(() => inner.appendChild(clone));
-    });
+document.querySelectorAll(".scroller").forEach((scroller) => {
+  if (scroller.dataset.animated === "true") return;
+  const inner = scroller.querySelector(".scroller__inner");
+  if (!inner) return;
+  scroller.dataset.animated = "true";
+  Array.from(inner.children).forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    inner.appendChild(clone);
   });
-}
+});
     </script>
     <script>
 
