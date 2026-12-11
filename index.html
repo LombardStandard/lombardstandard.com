@@ -152,7 +152,7 @@
           <div class="flex flex-col gap-8 md:items-center md:gap-2 w-full justify-between md:flex-row">
             <p class="text-left font-bold text-blue-700" id="carousel"></p>
               <div class="scroller">
-                <div class="scroller__inner flex flex-nowrap items-center xs:gap-20 gap:12 grayscale opacity-75">
+                <div class="scroller__inner flex flex-nowrap items-center xs:gap-20 gap-12 grayscale opacity-75">
                   <img class="w-40 h-auto xs:w-auto xs:h-10 object-contain shrink-0" decoding="async" alt="Mitsui Fudosan Realty" src="img/MF+Realty.png">
                   <img class="w-40 h-auto xs:w-auto xs:h-12 object-contain shrink-0" decoding="async" alt="Tokyo Tatemono" src="img/TK+Tatemono.png">
                   <img class="w-20 h-auto xs:w-auto xs:h-6 object-contain shrink-0" decoding="async" alt="CBRE" src="img/CBRE.png">
@@ -351,15 +351,19 @@
       document.getElementById("currentYear").textContent = new Date().getFullYear();
     </script>
     <script>
-document.querySelectorAll(".scroller").forEach((scroller) => {
-  if (scroller.dataset.animated === "true") return;
-  const inner = scroller.querySelector(".scroller__inner");
-  if (!inner) return;
-  scroller.dataset.animated = "true";
-  Array.from(inner.children).forEach((item) => {
-    const clone = item.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    inner.appendChild(clone);
+window.addEventListener("load", () => {
+  document.querySelectorAll(".scroller").forEach((scroller) => {
+    if (scroller.dataset.animated === "true") return;
+    const inner = scroller.querySelector(".scroller__inner");
+    if (!inner) return;
+    scroller.dataset.animated = "true";
+    inner.style.willChange = "transform";
+    const items = Array.from(inner.children);
+    items.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      inner.appendChild(clone);
+    });
   });
 });
     </script>
